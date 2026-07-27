@@ -1,0 +1,354 @@
+:root {
+  --paper: #eae3d2;
+  --paper-card: #f5f0e3;
+  --ink: #201c15;
+  --ink-soft: #524a3a;
+  --staff-line: #c7bb9c;
+  --brass: #8a6a24;
+  --brass-bright: #b98f2e;
+  --brass-wash: rgba(185, 143, 46, 0.12);
+  --error: #7c3333;
+  --radius: 4px;
+
+  --font-display: "Fraunces", serif;
+  --font-mono: "Space Mono", monospace;
+  --font-body: "Source Sans 3", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(32, 28, 21, 0.02) 3px,
+    rgba(32, 28, 21, 0.02) 4px
+  );
+}
+
+button {
+  font-family: inherit;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+
+/* --- Encabezado --- */
+.header {
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 10px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --- Pentagrama como elemento estructural (el "signature" del diseño) --- */
+.staff {
+  position: relative;
+  height: 34px;
+  margin: 44px 0 8px;
+  background-image: repeating-linear-gradient(
+    0deg,
+    var(--staff-line),
+    var(--staff-line) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  background-size: 100% 32px;
+  background-position: top;
+}
+
+.staff-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  top: -17px;
+}
+
+.staff-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.notehead {
+  width: 15px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--staff-line);
+  transform: rotate(-18deg);
+  transition: all 0.25s ease;
+}
+
+.staff-step.is-active .notehead,
+.staff-step.is-done .notehead {
+  background: var(--brass-bright);
+  border-color: var(--brass);
+}
+
+.step-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.staff-step.is-active .step-label,
+.staff-step.is-done .step-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* --- Tarjeta principal --- */
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--staff-line);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-top: 32px;
+}
+
+.card h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.card .hint {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+/* --- Zona de subida --- */
+.dropzone {
+  border: 2px dashed var(--staff-line);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.dropzone:hover,
+.dropzone.is-dragging {
+  border-color: var(--brass);
+  background: var(--brass-wash);
+}
+
+.dropzone p {
+  margin: 4px 0;
+  color: var(--ink-soft);
+}
+
+.dropzone .dz-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.file-input {
+  display: none;
+}
+
+/* --- Selector de instrumento --- */
+.field {
+  margin-top: 20px;
+}
+
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid var(--staff-line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* --- Previsualización --- */
+.preview {
+  margin-top: 20px;
+  border: 1px solid var(--staff-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  max-height: 420px;
+  display: flex;
+  justify-content: center;
+}
+
+.preview img,
+.preview embed {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.file-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+/* --- Botones --- */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brass);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--staff-line);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+/* --- Estado de progreso --- */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--staff-line);
+  border-top-color: var(--brass);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.progress-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* --- Mensajes de error --- */
+.error-box {
+  border-left: 3px solid var(--error);
+  background: rgba(124, 51, 51, 0.08);
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  color: var(--error);
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* --- Resultado --- */
+.result {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.result .check {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.result h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.result p {
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+
+.footer-note {
+  margin-top: 40px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}

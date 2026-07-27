@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    volumes:
+      - uploads:/app/uploads
+      - results:/app/results
+    environment:
+      - PORT=3001
+    expose:
+      - "3001"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  uploads:
+  results:
